@@ -1,0 +1,18 @@
+$bg: #f7f7f9;
+$dark: #111827;
+$border: #dedede;
+
+body { background: $bg; font-family: Arial, sans-serif; }
+.booklab-card {
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.booklab-btn {
+  background: $dark;
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+}

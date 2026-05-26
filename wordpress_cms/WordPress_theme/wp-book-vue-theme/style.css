@@ -1,0 +1,34 @@
+/*
+Theme Name: WP Book Vue Theme
+Theme URI: http://localhost/wp-book-vue-theme
+Author: Student
+Description: Учебная тема WordPress для лабораторной работы №5. Реализует библиотеку книг, жанры, загрузку файлов и Vue.js страницы.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+Text Domain: wp-book-vue-theme
+*/
+
+:root {
+  --booklab-bg: #f7f7f9;
+  --booklab-card: #ffffff;
+  --booklab-text: #202124;
+  --booklab-muted: #666;
+  --booklab-border: #dedede;
+}
+body { margin: 0; background: var(--booklab-bg); color: var(--booklab-text); font-family: Arial, sans-serif; }
+.booklab-container { max-width: 1180px; margin: 0 auto; padding: 24px; }
+.booklab-header { background: #111827; color: white; padding: 22px 0; }
+.booklab-header a { color: white; text-decoration: none; margin-right: 18px; }
+.booklab-card { background: var(--booklab-card); border: 1px solid var(--booklab-border); border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 18px rgba(0,0,0,.04); }
+.booklab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.booklab-btn { border: 0; border-radius: 10px; padding: 10px 14px; background: #111827; color: white; cursor: pointer; }
+.booklab-btn.secondary { background: #374151; }
+.booklab-input, .booklab-select, .booklab-textarea { width: 100%; box-sizing: border-box; border: 1px solid #cfcfcf; border-radius: 10px; padding: 10px; margin: 6px 0 12px; }
+.booklab-drop { border: 2px dashed #777; border-radius: 14px; padding: 28px; text-align: center; background: #fafafa; }
+.booklab-drop.active { border-color: #111827; background: #f0f2f5; }
+.booklab-cover { max-width: 100%; height: 180px; object-fit: cover; border-radius: 12px; background: #eee; }
+.booklab-error { color: #991b1b; background: #fee2e2; padding: 10px; border-radius: 10px; }
+.booklab-success { color: #14532d; background: #dcfce7; padding: 10px; border-radius: 10px; }
+.booklab-muted { color: var(--booklab-muted); }
+.booklab-footer { margin-top: 40px; padding: 24px 0; background: #111827; color: #ddd; }

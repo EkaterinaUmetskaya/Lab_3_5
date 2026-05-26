@@ -1,0 +1,53 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3311:3306"
+    volumes:
+      - lab5_db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:6.5-php8.2-apache
+    depends_on:
+      - db
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: "0"
+    ports:
+      - "8091:80"
+    volumes:
+      - lab5_wp_data:/var/www/html
+      - ./03_WordPress_theme/wp-book-vue-theme:/var/www/html/wp-content/themes/wp-book-vue-theme
+      - ./04_Plugins/wp-book-admin-crud:/var/www/html/wp-content/plugins/wp-book-admin-crud
+      - ./04_Plugins/wp-book-mailer-bonus:/var/www/html/wp-content/plugins/wp-book-mailer-bonus
+      - ./04_Plugins/wp-book-woocommerce:/var/www/html/wp-content/plugins/wp-book-woocommerce
+
+  wpcli:
+    image: wordpress:cli-php8.2
+    depends_on:
+      - db
+      - wordpress
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - lab5_wp_data:/var/www/html
+      - ./03_WordPress_theme/wp-book-vue-theme:/var/www/html/wp-content/themes/wp-book-vue-theme
+      - ./04_Plugins/wp-book-admin-crud:/var/www/html/wp-content/plugins/wp-book-admin-crud
+      - ./04_Plugins/wp-book-mailer-bonus:/var/www/html/wp-content/plugins/wp-book-mailer-bonus
+      - ./04_Plugins/wp-book-woocommerce:/var/www/html/wp-content/plugins/wp-book-woocommerce
+
+volumes:
+  lab5_db_data:
+  lab5_wp_data:
